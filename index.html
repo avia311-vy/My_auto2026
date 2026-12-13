@@ -3575,9 +3575,13 @@ function formatRecordDateShort(r) {
       if (amount > 0 && total > 0) priceEl.value = String(+(total / amount).toFixed(2));
       else if (price > 0 && amount > 0) totalEl.value = String(+(price * amount).toFixed(2));
     } else if (source === 'total') {
-      // Liters already set → always price = sum/liters (42 L + 3860 ₴ → ~91.9)
-      if (amount > 0 && total > 0) priceEl.value = String(+(total / amount).toFixed(2));
-      else if (price > 0 && total > 0) amountEl.value = String(+(total / price).toFixed(2));
+      // Prefer: price already entered → liters = sum/price (do not blow up price)
+      // Only recompute price if liters look intentionally entered (>= 0.5) and price is empty
+      if (price > 0 && total > 0) {
+        amountEl.value = String(+(total / price).toFixed(2));
+      } else if (amount >= 0.5 && total > 0) {
+        priceEl.value = String(+(total / amount).toFixed(2));
+      }
     }
   }
 

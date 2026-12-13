@@ -1,4 +1,4 @@
-const CACHE = 'my-auto-exavto02';
+const CACHE = 'my-auto-exavto03';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
